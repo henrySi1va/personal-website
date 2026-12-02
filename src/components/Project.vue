@@ -29,8 +29,8 @@ defineProps(
         v-for="(link, idx) in project.links"
         :key="idx"
         :href="link"
-        target="_blank"
-        rel="noopener noreferrer"
+        :target="link.startsWith('/') ? null : '_blank'"
+        :rel="link.startsWith('/') ? null : 'noopener noreferrer'"
         class="text-white hover:text-neutral-400"
       >
         <span v-if="link.includes('github.com')" aria-label="GitHub">
